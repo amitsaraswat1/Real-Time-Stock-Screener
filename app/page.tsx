@@ -1,65 +1,246 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { useEffect, useState } from "react";
+import StockChart from "../components/StockChart";
+
+export default function Page() {
+//const [reliancePrice, setReliancePrice] = useState("Loading...");
+   const [search, setSearch] = useState("");
+   const [stocks, setStocks] = useState([
+  { symbol: "RELIANCE", price: "Loading...", change: "LIVE" },
+  { symbol: "TCS", price: "Loading...", change: "LIVE" },
+  { symbol: "INFY", price: "Loading...", change: "LIVE" },
+  { symbol: "ICICI", price: "Loading...", change: "LIVE" },
+  { symbol: "HDFCBANK", price: "Loading...", change: "LIVE" },
+]);
+
+  useEffect(() => {
+  const symbols = [
+    "RELIANCE.NSE",
+    "TCS.NSE",
+    "INFY.NSE",
+    "ICICIBANK.NSE",
+    "HDFCBANK.NSE",
+  ];
+  Promise.all(
+    symbols.map((symbol) =>
+      fetch(
+        `https://api.twelvedata.com/price?symbol=${symbol}&apikey=${process.env.NEXT_PUBLIC_TWELVE_API_KEY}`
+      ).then((res) => res.json())
+    ))
+   .then((results) => {
+      setStocks([
+        {
+          symbol: "RELIANCE",
+          price: results[0].price || "N/A",
+          change: "LIVE",
+        },
+        {
+          symbol: "TCS",
+          price: results[1].price || "N/A",
+          change: "LIVE",
+        },
+        {
+          symbol: "INFY",
+          price: results[2].price || "N/A",
+          change: "LIVE",
+        },
+        {
+          symbol: "ICICI",
+          price: results[3].price || "N/A",
+          change: "LIVE",
+        },
+        {
+          symbol: "HDFCBANK",
+          price: results[4].price || "N/A",
+          change: "LIVE",
+        },
+      ]);
+    })
+    .catch(console.error);
+}, []);
+
+  // const data = [
+  //   ["RELIANCE", `₹${reliancePrice}`, "LIVE"],
+  //   ["TCS", "₹4120", "-0.4%"],
+  //   ["INFY", "₹1790", "+1.2%"],
+  //   ["ICICI", "₹1450", "+0.8%"],
+  //   ["HDFCBANK", "₹1880", "+0.5%"],
+  // ];
+ 
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="min-h-screen bg-[#0B1220] text-white">
+      <header className="h-16 border-b border-slate-800 px-6">
+        <div className="flex h-full items-center justify-between">
+          <div>
+            <h1 className="text-2xl font-bold">
+              Portfolio Analytics Dashboard
+            </h1>
+
+            <p className="text-xs text-slate-400">
+              Real Time Stock Screener
+            </p>
+          </div>
+
+         <input
+  placeholder="Search Symbol..."
+  value={search}
+  onChange={(e) => setSearch(e.target.value)}
+  className="h-10 w-72 rounded-lg bg-[#111827] px-4 outline-none"
+/>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+      </header>
+
+      <div className="flex">
+        <aside className="w-[340px] border-r border-slate-800 p-5">
+          <div className="mb-6">
+            <h2 className="text-lg font-bold">Filters</h2>
+
+            <p className="text-sm text-slate-500">
+              30+ Filters
+            </p>
+          </div>
+
+          <div className="space-y-4">
+            <select className="w-full rounded bg-[#111827] p-3">
+              <option>Sector</option>
+            </select>
+
+            <input
+              placeholder="Market Cap"
+              className="w-full rounded bg-[#111827] p-3"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+
+            <input
+              placeholder="P/E Ratio"
+              className="w-full rounded bg-[#111827] p-3"
+            />
+
+            <input
+              placeholder="RSI > 50"
+              className="w-full rounded bg-[#111827] p-3"
+            />
+
+            <button className="w-full rounded bg-cyan-600 p-3 font-semibold">
+              Apply
+            </button>
+          </div>
+
+          <div className="mt-6 rounded-xl bg-[#111827] p-4">
+            <p>Matching Stocks</p>
+
+            <div className="mt-2 text-4xl font-bold">
+              5000
+            </div>
+          </div>
+        </aside>
+
+        <section className="flex-1 p-6">
+          <div className="grid grid-cols-4 gap-4">
+            <div className="rounded-xl bg-[#111827] p-5">
+              <div className="text-slate-400">
+                Market Open
+              </div>
+
+              <div className="mt-3 text-3xl font-bold text-green-400">
+                Open
+              </div>
+            </div>
+
+<div className="rounded-xl bg-[#111827] p-5">
+  <div className="text-slate-400">
+    Live Feed
+  </div>
+  {/* <div className="mt-3 flex items-center justify-center text-2xl font-bold text-cyan-400">
+    {reliancePrice === "Loading..."
+      ? "Loading..."
+      : `₹${reliancePrice}`}
+  </div>   */}
+</div>
+            <div className="rounded-xl bg-[#111827] p-5">
+              <div className="text-slate-500">
+                Nifty Trend
+              </div>
+
+              <div className="mt-3 text-3xl font-bold">
+                Bullish
+              </div>
+            </div>
+
+            <div className="rounded-xl bg-[#111827] p-5">
+              <div className="text-slate-400">
+                Performance
+              </div>
+
+              <div className="mt-3 text-3xl font-bold text-green-400">
+                +2.4%
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-6 h-[280px] rounded-xl bg-[#111827] p-6">
+            <h2 className="mb-5 text-xl font-bold">
+              Live Stock Chart
+            </h2>
+            <StockChart/>
+          </div> 
+      <div className="h-[180px] rounded bg-[#0B1220] p-2">
+          chart working
+</div>
+          <div className="mt-6 rounded-xl bg-[#111827] p-5">
+            <h2 className="mb-4 text-xl font-bold">
+              Stock Grid
+            </h2>
+
+            <table className="w-full">
+              <thead>
+                <tr className="border-b border-slate-800">
+                  <th className="p-3 text-left">
+                    Symbol
+                  </th>
+
+                  <th className="p-3">
+                    Price
+                  </th>
+
+                  <th className="p-3">
+                    Change
+                  </th>
+                </tr>
+              </thead>
+
+              
+  <tbody>
+  {stocks
+    .filter((stock) =>
+      stock.symbol
+        .toLowerCase()
+        .includes(search.toLowerCase())
+    )
+    .map((stock) => (
+      <tr
+        key={stock.symbol}
+        className="border-b border-slate-800"
+      >
+        <td className="p-4">
+          {stock.symbol}
+        </td>
+
+        <td className="text-center">
+          ₹{stock.price}
+        </td>
+
+        <td className="text-center text-green-400">
+          {stock.change}
+        </td>
+      </tr>
+    ))}
+</tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
   );
 }
