@@ -1,36 +1,108 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 📈 Real-Time Stock Screener
 
-## Getting Started
+A modern Real-Time Stock Screener built using **Next.js 16**, **React**, **Tailwind CSS**, and **Twelve Data API**.
 
-First, run the development server:
+## 🚀 Features
+
+- 📊 Live Stock Prices
+- 🔍 Search Stocks
+- 📈 Interactive Stock Chart
+- ⚡ Real-Time API Integration
+- 🎨 Modern Dashboard UI
+- 📱 Responsive Design
+
+## 🛠 Tech Stack
+
+- Next.js 16
+- React
+- TypeScript
+- Tailwind CSS
+- Recharts
+- Twelve Data API
+
+## 📂 Project Structure
+
+```
+app/
+components/
+data/
+lib/
+public/
+```
+
+## ⚙️ Installation
+
+Clone the repository
+
+```bash
+git clone https://github.com/amitsaraswat1/Real-Time-Stock-Screener.git
+```
+
+Go to project folder
+
+```bash
+cd Real-Time-Stock-Screener/stock-screener
+```
+
+Install dependencies
+
+```bash
+npm install
+```
+
+Create `.env.local`
+
+```env
+NEXT_PUBLIC_TWELVE_API_KEY=YOUR_API_KEY
+```
+
+Start development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📊 Current Features
 
-## Learn More
+- Live Price Dashboard
+- Search Functionality
+- Live Chart
+- Responsive UI
+- Stock Table
 
-To learn more about Next.js, take a look at the following resources:
+## 🚧 Upcoming Features
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Advanced Filters
+- Candlestick Charts
+- Technical Indicators (RSI, MACD)
+- Watchlist
+- Portfolio Tracker
+- Dark/Light Theme
+- Historical Data
+- Export CSV
+- News Integration
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 📸 Screenshots
 
-## Deploy on Vercel
+Add your project screenshots here.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🤝 Contributing
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Pull requests are welcome.
+
+## 📄 License
+
+MIT License
+
+## 👨‍💻 Developer
+
+**Amit Saraswat**
+
+GitHub:
+https://github.com/amitsaraswat1
